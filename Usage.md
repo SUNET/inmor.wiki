@@ -17,3 +17,8 @@ Password:
 Password (again): 
 Superuser created successfully.
 ```
+
+Next login to admin account to create initial TrustMarkType
+
+Login to http://localhost:8000/admin/login
+
