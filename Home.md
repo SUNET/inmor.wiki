@@ -13,35 +13,20 @@
 
 - Podman / docker
 - Rust from https://rustup.rs
+- Just from https://github.com/casey/just
+- uv from https://docs.astral.sh/uv/getting-started/installation/
 
-### Build the ta application
+
+### Build the ta application written in Rust
 
 ```
 cargo build
 ```
 
-## Generating key for signing
+## Setting up a development environment
 
-In a Python virtual environment where `jwcrypto` module is installed.
-
-```Python
-from jwcrypto import jwk
-
-key = jwk.JWK.generate(kty='RSA', size=2048, use="sig") 
-key.kid = key.thumbprint()
-data = key.export_public()
-with open("public.json", "w") as f:
-    f.write(data)
-
-with open("private.json", "w") as f:
-    f.write(key.export())
-```
-
-We need a `public.json` and `private.json` for the public and private key.
-
-Copy over the `private.json` to the `admin` directory so that Django application can also access it.
-
-
+- `just dev` will setup a local virtualenv and will create required key for the application
+- `docker compose up -d` to create the container environment
 
 
 ## Beginner Python task(s)
