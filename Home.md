@@ -17,16 +17,17 @@
 - uv from https://docs.astral.sh/uv/getting-started/installation/
 
 
+## Setting up a development environment
+
+- `just dev` will setup a local virtualenv and will create required key for the application
+- `docker compose up -d` to create the container environment
+
 ### Build the ta application written in Rust
 
 ```
 cargo build
 ```
 
-## Setting up a development environment
-
-- `just dev` will setup a local virtualenv and will create required key for the application
-- `docker compose up -d` to create the container environment
 
 
 ## Beginner Python task(s)
