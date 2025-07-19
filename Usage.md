@@ -32,6 +32,13 @@ Next add a TrustMarkType say `https://sunet.se/does_not_exist_trustmark`.
 curl 'http://localhost:8080/trust_marked_list?trust_mark_type=https://sunet.se/does_not_exist_trustmark'
 ```
 
+### Get a TrustMark for sub
+
+```
+curl 'http://localhost:8080/trust_mark?trust_mark_type=https://sunet.se/does_not_exist_trustmark&sub=https://90.sunet.se'
+eyJhbGciOiJSUzI1NiIsImtpZCI6Ik5iWjJQX0xIT3BidEVvV1EzdWtQUl9wbmlpM1lpOGhFN2o0Z2haYUdMT0kifQ.eyJleHAiOjE3ODQ0NDk5NDMuODg5NDc1LCJpYXQiOjE3NTI5MTM5NDMuODg5NDc1LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwODAiLCJzdWIiOiJodHRwczovLzkwLnN1bmV0LnNlIiwidHJ1c3RfbWFya190eXBlIjoiaHR0cHM6Ly9zdW5ldC5zZS9kb2VzX25vdF9leGlzdF90cnVzdG1hcmsifQ.KPjwTdxCZ01K5vbSi0DBcRwbvabYkdZpDxkznntVMY9i0jI3jUp3qxxFj3vqDGezJO7HtTX8Ud53HNJVC-cFWmBDo17S24DhOHNoX8oEOPf579rgbKYh-OTqaVVwpoO1dFR04944r63ErinBhDgB4UOwmBIbCmLcyciWufaoumy0ErrUHfM79pK4T5R6QY5HaXAORYwImdqL912-ac3mW6bdOANZc2-1ItQIMxgdLZ_tVqUWnIxIHq2AuxcRXBwu33mFdtse9KXI_qKRfi5Tv8j_WD4Kr8YxNZz6Bfe-wp_yCqFNNfuhs0Vkq0sUGB8vPYPdrimJ8eglZzUC5p33BA
+```
+
 ### TrustMark status
 
 ```
