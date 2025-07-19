@@ -22,3 +22,14 @@ Next login to admin account to create initial TrustMarkType
 
 Login to http://localhost:8000/admin/login
 
+Next add a TrustMarkType say `https://sunet.se/does_not_exist_trustmark`.
+
+## API(s)
+
+### List of given TrustMarks
+
+```
+curl 'http://localhost:8080/trust_marked_list?trust_mark_type=https://sunet.se/does_not_exist_trustmark'
+```
+
+
