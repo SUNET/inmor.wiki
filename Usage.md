@@ -55,3 +55,12 @@ Output:
 ```
 {"active":true}
 ```
+
+## Testing
+
+We now have two fake RPs.
+
+- https://fakerp0.labb.sunet.se/.well-known/openid-federation
+- https://fakerp1.labb.sunet.se/.well-known/openid-federation
+
+The authority is http://localhost:8080 (see we did not enable the check for only HTTPs according to the SPEC).
