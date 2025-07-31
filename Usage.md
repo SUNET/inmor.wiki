@@ -24,6 +24,11 @@ Login to http://localhost:8000/admin/login
 
 Next add a TrustMarkType say `https://sunet.se/does_not_exist_trustmark`.
 
+Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type).
+Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
+
+Subordinates can be added at http://localhost:8000/entities/add
+
 ## API(s)
 
 ### List of given TrustMarks
