@@ -6,7 +6,15 @@ First have the containers up.
 docker compose up -d
 ```
 
-Now, we have to setup a django-admin account
+
+First visit http://localhost:8000/trustmarks/types/add to add a TrustMarkType, say `https://sunet.se/does_not_exist_trustmark`.
+
+Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type).
+Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
+
+Subordinates can be added at http://localhost:8000/entities/add
+
+Optionally, we can setup a django-admin account to use the django admin interface:
 
 ```
 docker compose exec admin /bin/bash
@@ -18,16 +26,10 @@ Password (again):
 Superuser created successfully.
 ```
 
-Next login to admin account to create initial TrustMarkType
+Next login to admin account, but note that changes there will not propagate the information to Redis (and thus it won't be visible in the TA api).
 
 Login to http://localhost:8000/admin/login
 
-Next add a TrustMarkType say `https://sunet.se/does_not_exist_trustmark`.
-
-Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type).
-Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
-
-Subordinates can be added at http://localhost:8000/entities/add
 
 ## API(s)
 
