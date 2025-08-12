@@ -6,29 +6,24 @@ First have the containers up.
 docker compose up -d
 ```
 
+### Add a Trust Mark Type
 
-First visit http://localhost:8000/trustmarks/types/add to add a TrustMarkType, say `https://sunet.se/does_not_exist_trustmark`.
+Visit http://localhost:8000/trustmarks/types/add to add a TrustMarkType, we are using `https://sunet.se/does_not_exist_trustmark` during development and testing locally.
 
-Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type).
-Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
+### Add a Trust Mark (if you have a RP/OP to test with)
 
-Subordinates can be added at http://localhost:8000/entities/add
+Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type). Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
 
-Optionally, we can setup a django-admin account to use the django admin interface:
 
-```
-docker compose exec admin /bin/bash
-root@b7055babcfb9:/code# python manage.py createsuperuser
-Username (leave blank to use 'root'): kdas
-Email address: 
-Password: 
-Password (again): 
-Superuser created successfully.
-```
+### Add a subordinate
 
-Next login to admin account, but note that changes there will not propagate the information to Redis (and thus it won't be visible in the TA api).
+http://localhost:8000/entities/add use this form to add a new subordinate. 
 
-Login to http://localhost:8000/admin/login
+For testing/development, we have the 3 following entities with signed JWT.
+
+- [https://fakerp0.labb.sunet.se](https://fakerp0.labb.sunet.se/.well-known/openid-federation)
+- [https://fakerp1.labb.sunet.se](https://fakerp1.labb.sunet.se/.well-known/openid-federation)
+- [https://fakeop0.labb.sunet.se](https://fakeop0.labb.sunet.se/.well-known/openid-federation)
 
 
 ## API(s)
@@ -65,9 +60,10 @@ Output:
 
 ## Testing
 
-We now have two fake RPs.
+We now have two fake RPs and 1 fake OP as mentioned above.
 
 - https://fakerp0.labb.sunet.se/.well-known/openid-federation
 - https://fakerp1.labb.sunet.se/.well-known/openid-federation
+- https://fakepop0.labb.sunet.se/.well-known/openid-federation
 
 The authority is http://localhost:8080 (see we did not enable the check for only HTTPs according to the SPEC).
