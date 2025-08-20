@@ -1,4 +1,4 @@
-## Setup a django admin acount
+## Setup the containers
 
 First have the containers up.
 
