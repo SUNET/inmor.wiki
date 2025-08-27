@@ -31,15 +31,10 @@ cargo build
 - `docker compose up -d` to create the container environment.
 
 
-## Beginner Python task(s)
+## Running tests
 
-The Python code base is under `admin` directory of the project.
+Make sure that the docker containers are not running.
 
-- [ ] Update HTML templates in `base.html` so that left sidebar gets all HTML links.
-  - [ ] For trustmarks, add/list
-  - [ ] For entities add/list
-- [ ] Add type annotation to the Python code.
-
-## Devops tasks
-
-- [ ] How to setup more containers to fake RP/OP and have access them with proper DNS names?
+```
+uv run pytest -vvv
+```
