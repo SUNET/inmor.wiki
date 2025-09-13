@@ -21,7 +21,8 @@
 
 ## Setting up a development environment
 
-- `just dev` will setup a local virtualenv and will create required key for the application.
+- `just dev` will setup a local virtualenv and will create required key for the application. For the exact fake RP/OP instances, use keys available in the repositoty.
+- `just build-rs` will build the rust application
 - `docker compose build ta` this will build container image for Trust Anchor.
 - `docker compose build admin` this will build admin container image.
 - `docker compose up -d` to create the container environment.
