@@ -17,11 +17,7 @@
 - uv from https://docs.astral.sh/uv/getting-started/installation/
 
 
-## Build the inmor application (for ta container) written in Rust
 
-```
-cargo build
-```
 
 ## Setting up a development environment
 
@@ -30,6 +26,16 @@ cargo build
 - `docker compose build admin` this will build admin container image.
 - `docker compose up -d` to create the container environment.
 
+## Build the inmor application (for ta container) written in Rust
+
+If you are making any change to the Rust code, then you have to rebuild the application and restart the `ta` container.
+
+```
+just build-rs
+docker compose restart ta
+```
+
+If you are using local rust (not in a container), then you can also use normal `cargo build` to build the application.
 
 ## Running tests
 
