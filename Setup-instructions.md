@@ -1,9 +1,27 @@
-## Setup the containers
 
-First have the containers up.
+## Development setup requirement
+
+- Podman / docker
+- Rust from https://rustup.rs
+- Just from https://github.com/casey/just
+- uv from https://docs.astral.sh/uv/getting-started/installation/
+
+
+## Setting up a development/test environment
+
+- `just dev` will setup a local virtualenv and will create required key for the application. For the exact fake RP/OP instances, use keys available in the repositoty.
+- `just build-rs` will build the rust application
+- `docker compose build ta` this will build container image for Trust Anchor.
+- `docker compose build admin` this will build admin container image.
+- `docker compose up -d` to create the container environment.
+
+## Build the inmor application (for ta container) written in Rust
+
+If you are making any change to the Rust code, then you have to rebuild the application and restart the `ta` container.
 
 ```
-docker compose up -d
+just build-rs
+docker compose restart ta
 ```
 
 ### Add a Trust Mark Type
