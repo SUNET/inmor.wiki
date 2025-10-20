@@ -24,18 +24,20 @@ just build-rs
 docker compose restart ta
 ```
 
-### Add a Trust Mark Type
+## Trust Anchor administration
 
-Visit http://localhost:8000/trustmarks/types/add to add a TrustMarkType, we are using `https://sunet.se/does_not_exist_trustmark` during development and testing locally.
-
-### Add a Trust Mark (if you have a RP/OP to test with)
-
-Then, you can add a TrustMark for some entity at http://localhost:8000/trustmarks/add (referencing a previously created type). Note that you need to create a TrustMark via this interface to have the relevant data be processed and sent to Redis (and thus visible to the TA).
+Right now we have only the API for the Trust Anchor admin. You can view it at http://localhost:8000/api/v1/docs# 
 
 
-### Add a subordinate
+### Steps to follow
 
-http://localhost:8000/entities/add use this form to add a new subordinate. 
+- Add/create keys
+- Add a new trustmarktype
+- Add a trustmark for the above created trustmarktype
+- Send the trustmark to the entity so that they add that to their entity configuration
+- Add the new subordinate
+
+
 
 For testing/development, we have the 3 following entities with signed JWT.
 
