@@ -44,7 +44,7 @@ For testing/development, we have the 3 following entities with signed JWT.
 - [https://fakeop0.labb.sunet.se](https://fakeop0.labb.sunet.se/.well-known/openid-federation)
 
 
-## API(s)
+## API(s) for the TA (internet facing)
 
 ### List of given TrustMarks
 
