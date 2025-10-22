@@ -15,6 +15,11 @@
 - `docker compose build admin` this will build admin container image.
 - `docker compose up -d` to create the container environment.
 
+Next you will have to use the API to generate the entity statement.
+
+Make a **POST** call to the admin API at `/api/v1/server/entity` to generate this.
+
+
 ## Build the inmor application (for ta container) written in Rust
 
 If you are making any change to the Rust code, then you have to rebuild the application and restart the `ta` container.
