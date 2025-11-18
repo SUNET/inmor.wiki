@@ -10,7 +10,6 @@
 ## Setting up a development/test environment
 
 - `just dev` will setup a local virtualenv and will create required key for the application. For the exact fake RP/OP instances, use keys available in the repositoty.
-- `just build-rs` will build the rust application
 - `docker compose build ta` this will build container image for Trust Anchor.
 - `docker compose build admin` this will build admin container image.
 - `docker compose up -d` to create the container environment.
@@ -22,12 +21,32 @@ Make a **POST** call to the admin API at `/api/v1/server/entity` to generate thi
 
 ## Build the inmor application (for ta container) written in Rust
 
-If you are making any change to the Rust code, then you have to rebuild the application and restart the `ta` container.
+If you are making any change to the Rust code, then you have to rebuild the application and restart the `ta` container. You will also have to patch the `docker-compose.yml` file to mount the application executable inside of the `ta` container in `/app/inmor` as path.
 
 ```
 just build-rs
 docker compose restart ta
 ```
+
+## Overriding admin settings
+
+`./admin/inmoradmin/localsettings.py` file can have any override values and those will used inside of the container. You will have to mount it inside of the container for `admin`.
+
+```diff
+diff --git a/docker-compose.yml b/docker-compose.yml
+index 4fd5600..cd8f7e8 100644
+--- a/docker-compose.yml
++++ b/docker-compose.yml
+@@ -73,6 +73,7 @@ services:
+     volumes:
+       - ./admin/private.json:/app/private.json
+       - ./public.json:/app/public.json
++      - ./admin/inmoradmin/localsettings.py:/app/inmoradmin/localsettings.py
+     ports:
+       - "8000:8000"
+ networks:
+```
+
 
 ## Trust Anchor administration
 
