@@ -12,6 +12,12 @@
 
 If you are using local rust (not in a container), then you can also use normal `cargo build` to build the application.
 
+## Containers
+
+- docker.sunet.se/inmor-admin:0.1.1
+- docker.sunet.se/inmor:0.1.1
+
+
 ## Running tests
 
 Make sure that the docker containers are not running.
